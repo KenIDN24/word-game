@@ -232,9 +232,9 @@ function presetShot(shot, seed) {
   } else if (shot === "play") {
     showHowTo(els.howto, false);
     state.played = [
-      { word: "STONE", points: 5 }, { word: "CRAB", points: 4 }, { word: "MILK", points: 4 },
+      { word: "STONE", points: 6 }, { word: "CRAB", points: 4 }, { word: "MILK", points: 4 },
     ];
-    state.score = 13;
+    state.score = 14;
     state.letters = 13;
     state.secondsLeft = 41;
     state.pool = ["E", "I", "O"];
@@ -250,11 +250,11 @@ function presetShot(shot, seed) {
   } else if (shot === "low") {
     showHowTo(els.howto, false);
     state.played = [
-      { word: "STONE", points: 5 }, { word: "CRAB", points: 4 }, { word: "MILK", points: 4 },
+      { word: "STONE", points: 6 }, { word: "CRAB", points: 4 }, { word: "MILK", points: 4 },
       { word: "BREAD", points: 6 }, { word: "CLOUD", points: 6 }, { word: "FROG", points: 4 },
     ];
-    state.score = 29;
-    state.letters = 29;
+    state.score = 30;
+    state.letters = 27;
     state.secondsLeft = 12;
     state.pool = ["U"];
     state.rack = ["S", "K", "Y", "R", "T", "N", "C", "D", "B", "G", "M", "L"].map((letter) => ({ letter, used: false }));
@@ -268,18 +268,18 @@ function presetShot(shot, seed) {
   } else if (shot === "end") {
     showHowTo(els.howto, false);
     state.played = [
-      { word: "STONE", points: 5 }, { word: "CRAB", points: 4 }, { word: "MILK", points: 4 },
+      { word: "STONE", points: 6 }, { word: "CRAB", points: 4 }, { word: "MILK", points: 4 },
       { word: "BREAD", points: 6 }, { word: "CLOUD", points: 6 }, { word: "FROG", points: 4 },
     ];
-    state.score = 29;
-    state.letters = 29;
+    state.score = 30;
+    state.letters = 27;
     state.secondsLeft = 0;
     state.pool = [];
     state.phase = "over";
     renderAll();
     renderEndScreen(els.endTitle, els.endReason, els.endStats, els.endWordList, {
       title: "POOL RAN DRY", reason: "Your last vowel is spent — the pool is dry.",
-      score: 29, words: 6, letters: 29, played: state.played,
+      score: 30, words: 6, letters: 27, played: state.played,
     });
     showEnd(els.end, true);
     return;

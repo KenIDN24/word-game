@@ -49,3 +49,9 @@ export function playStart() {
   setTimeout(() => blip(554, 110, "sine", 0.1), 110);
   setTimeout(() => blip(659, 180, "sine", 0.12), 220);
 }
+
+/** Two descending notes when the round ends. */
+export function playEnd() {
+  blip(523, 140, "sine", 0.1);
+  setTimeout(() => blip(392, 220, "sine", 0.1), 140);
+}

@@ -5,7 +5,7 @@ import { VOWELS, dealRack, dealPool, refillRack, draftConsonant, draftVowel, spe
 import { checkWord, scoreWord, isVowel } from "./validate.js";
 import { renderRack, renderPool, renderVowelKeys, renderBuild, renderWordList, flashFeedback } from "./render.js";
 import { renderTimer, renderScore, showHowTo, showEnd, renderEndScreen } from "./hud.js";
-import { playValid, playInvalid, playTile, playStart } from "./audio.js";
+import { playValid, playInvalid, playTile, playStart, playEnd } from "./audio.js";
 
 const ROUND_SECONDS = 60;
 const $ = (id) => document.getElementById(id);
@@ -191,13 +191,14 @@ function startRound() {
 function endRound(title, reason) {
   clearInterval(state.timerId);
   state.phase = "over";
+  playEnd();
   renderAll();
   renderEndScreen(els.endTitle, els.endReason, els.endStats, els.endWordList, {
     title, reason,
     score: state.score, words: state.played.length, letters: state.letters,
     played: state.played,
   });
-  showEnd(els.end, true);
+  showEnd(els.end, true, els.playAgain);
 }
 
 function onKey(e) {

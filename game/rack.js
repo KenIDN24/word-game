@@ -28,9 +28,15 @@ export function dealRack(random) {
 }
 
 /** Deal the starting vowel pool: six tokens, vowels drawn at random. */
+/** Deal the opening pool: POOL_START vowel tokens, always holding at least
+ *  one A and one E so the player can always build the commonest words. */
 export function dealPool(random) {
-  const pool = [];
-  for (let i = 0; i < POOL_START; i++) pool.push(VOWELS[Math.floor(random() * VOWELS.length)]);
+  const pool = ["A", "E"];
+  for (let i = pool.length; i < POOL_START; i++) pool.push(VOWELS[Math.floor(random() * VOWELS.length)]);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
   return pool;
 }
 

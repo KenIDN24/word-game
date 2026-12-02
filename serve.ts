@@ -11,6 +11,6 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 createServer((req, res) => {
   const path = join(root, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html");
   if (!existsSync(path) || !path.startsWith(root)) { res.writeHead(404); res.end("not found"); return; }
-  res.writeHead(200, { "content-type": types[extname(path)] || "application/octet-stream" });
+  res.writeHead(200, { "content-type": types[extname(path)] || "application/octet-stream", "cache-control": "no-store" });
   res.end(readFileSync(path));
 }).listen(8080, () => console.log("Vowel Budget at http://localhost:8080"));

@@ -4,7 +4,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier, DossierError } from "./vendor/makefun-game.ts";
@@ -34,7 +34,8 @@ const caps: DossierCaps = {
 
 try {
   writeFileSync(join(out, "dossier.json"), buildDossier(out, caps));
-  console.log(`dossier written to ${join(out, "dossier.json")}`);
+  const shots = readdirSync(join(out, "screenshots")).length;
+  console.log(`dossier written to ${join(out, "dossier.json")} (${shots} screenshots)`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`main.ts: no dossier.json written: ${err.message}`);

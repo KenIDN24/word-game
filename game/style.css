@@ -99,3 +99,10 @@ body {
 .endStat .l { font-size: 12px; letter-spacing: 2px; color: #9db98f; }
 #endWordList { list-style: none; text-align: left; max-height: 180px; overflow-y: auto; margin-bottom: 16px; }
 #endWordList li { display: flex; justify-content: space-between; font-size: 18px; padding: 3px 8px; border-bottom: 1px dashed #2c4630; }
+
+/* Respect players who ask for less motion: no pulse, no shake. */
+@media (prefers-reduced-motion: reduce) {
+  .poolSlot.low { animation: none; }
+  .shake { animation: none; }
+  .buildTile.pop { animation: none; }
+}

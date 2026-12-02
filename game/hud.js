@@ -16,9 +16,11 @@ export function showHowTo(howtoEl, show) {
   howtoEl.classList.toggle("hidden", !show);
 }
 
-/** Show or hide the end screen. */
-export function showEnd(endEl, show) {
+/** Show or hide the end screen; when shown, move keyboard focus to the
+ *  Play Again button so ENTER starts a new round at once. */
+export function showEnd(endEl, show, focusEl) {
   endEl.classList.toggle("hidden", !show);
+  if (show && focusEl) focusEl.focus();
 }
 
 /** Fill the end screen: reason, three big stats, and the full word list. */

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Budget — spell words, spend vowels</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>VOWEL BUDGET</h1>
+      <p class="tagline">Spell words. Spend vowels. Every vowel is a budget.</p>
+    </div>
+    <div id="timerBox" class="statBox">
+      <span class="statLabel">TIME</span>
+      <span id="timer" class="statValue">60</span>
+    </div>
+    <div id="scoreBox" class="statBox">
+      <span class="statLabel">SCORE</span>
+      <span id="score" class="statValue">0</span>
+    </div>
+  </header>
+
+  <section id="poolRow">
+    <div class="poolLabel">VOWEL POOL</div>
+    <div id="poolSlots" aria-label="vowel pool"></div>
+    <div id="poolBarWrap"><div id="poolBar"></div></div>
+    <div id="poolCount">6 / 6</div>
+    <div id="bonusRow">
+      <button id="bonusVowel" class="bonusBtn" type="button">+1 VOWEL</button>
+      <button id="bonusLetter" class="bonusBtn" type="button">+1 LETTER</button>
+      <span id="bonusHint">pick one bonus after each word</span>
+    </div>
+  </section>
+
+  <main id="board">
+    <aside id="wordListPanel">
+      <h2>WORDS PLAYED</h2>
+      <ol id="wordList"></ol>
+      <div id="wordListEmpty">No words yet — build your first one.</div>
+      <div id="bestWord">BEST WORD —</div>
+    </aside>
+
+    <section id="playArea">
+      <div id="buildArea" aria-label="word being built">
+        <div id="buildTiles"></div>
+        <div id="buildHint">Click tiles or type to build a word</div>
+      </div>
+      <div id="feedback" aria-live="polite"></div>
+      <div id="controls">
+        <button id="submitWord" class="bigBtn primary" type="button">SUBMIT ✓</button>
+        <button id="clearWord" class="bigBtn" type="button">CLEAR</button>
+        <button id="shuffleRack" class="bigBtn" type="button">SHUFFLE</button>
+      </div>
+      <div id="rackLabel">CONSONANT RACK — click a tile to use it</div>
+      <div id="rack" aria-label="consonant rack"></div>
+      <div id="vowelRowLabel">VOWELS — click one to spend a pool token</div>
+      <div id="vowelKeys" aria-label="vowel keys"></div>
+    </section>
+  </main>
+
+  <footer id="helpLine">
+    Type letters or click tiles &nbsp;·&nbsp; ENTER submits &nbsp;·&nbsp; BACKSPACE clears one &nbsp;·&nbsp; Vowels cost pool tokens — they never come back
+  </footer>
+
+  <div id="howto" class="overlay">
+    <div class="card">
+      <h2>HOW TO PLAY</h2>
+      <p class="howtoLead">Consonants are free. <strong>Vowels cost you.</strong></p>
+      <ol class="howtoRules">
+        <li><strong>Build words</strong> from the consonant rack — click tiles or type.</li>
+        <li><strong>Every vowel</strong> (A E I O U) spends one token from your vowel pool.</li>
+        <li><strong>Spent vowels never return.</strong> After each word, take one bonus: +1 vowel or +1 letter.</li>
+        <li><strong>Score = letters placed.</strong> Long words pay more. 60 seconds on the clock.</li>
+        <li><strong>Round ends</strong> when the clock hits zero — or your pool runs dry.</li>
+      </ol>
+      <div class="howtoDemo">
+        <div class="demoRow"><span class="demoTile demoC">S</span><span class="demoTile demoC">T</span><span class="demoTile demoV">O</span><span class="demoTile demoC">N</span><span class="demoTile demoC">E</span><span class="demoWord">= STONE · +5 · pool 6 → 5</span></div>
+        <div class="demoRow"><span class="demoTile demoC">C</span><span class="demoTile demoC">R</span><span class="demoTile demoV">A</span><span class="demoTile demoC">B</span><span class="demoWord">= CRAB · +4 · pool 5 → 4</span></div>
+      </div>
+      <button id="startRound" class="bigBtn primary" type="button">START — 60 SECONDS</button>
+      <p class="howtoKeys">Keyboard: letters to build · ENTER submit · BACKSPACE undo · ESC clear</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="card">
+      <h2 id="endTitle">TIME'S UP!</h2>
+      <p id="endReason" class="howtoLead"></p>
+      <div id="endStats"></div>
+      <ol id="endWordList"></ol>
+      <button id="playAgain" class="bigBtn primary" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
